@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prince Donkor • Software Engineer</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --ubuntu-orange: #e95420;
+        --ubuntu-orange-dark: #d94c1c;
+        --ubuntu-aubergine: #77216f;
+        --ubuntu-aubergine-dark: #5e2750;
+        --panel-bg: rgba(0, 0, 0, 0.88);
+        --dock-bg: rgba(40, 40, 60, 0.84);
+        --hover-bg: rgba(255, 255, 255, 0.11);
+        --accent: var(--ubuntu-orange);
+        --text: #f0f0f5;
+        --text-dim: #c5c5d5;
+        --border-radius: 12px;
+        --blur: blur(16px);
+        --transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Ubuntu", system-ui, sans-serif;
+        background: linear-gradient(135deg, #1a0f2e 0%, #0a041a 100%);
+        color: var(--text);
+        min-height: 100vh;
+        background-attachment: fixed;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* ─── Top Panel ──────────────────────────────────────── */
+      .top-panel {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 38px;
+        background: var(--panel-bg);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        align-items: center;
+        padding: 0 18px;
+        z-index: 2000;
+        font-size: 14px;
+        user-select: none;
+      }
+
+      .panel-left {
+        display: flex;
+        gap: 18px;
+      }
+      .panel-center {
+        flex: 1;
+        text-align: center;
+        font-weight: 500;
+      }
+      .panel-right {
+        display: flex;
+        gap: 18px;
+      }
+
+      .panel-btn {
+        padding: 5px 12px;
+        border-radius: 6px;
+        transition: background 0.18s;
+      }
+      .panel-btn:hover {
+        background: var(--hover-bg);
+      }
+
+      /* ─── Dock ───────────────────────────────────────────── */
+      .dock-container {
+        position: fixed;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1500;
+        pointer-events: none;
+      }
+
+      .dock {
+        pointer-events: auto;
+        background: var(--dock-bg);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: 20px;
+        padding: 18px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+      }
+
+      .dock a {
+        width: 56px;
+        height: 56px;
+        background: rgba(255, 255, 255, 0.09);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: var(--text-dim);
+        transition: var(--transition);
+        text-decoration: none;
+      }
+
+      .dock a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.25) translateY(-6px);
+        color: white;
+        box-shadow: 0 8px 24px rgba(233, 84, 32, 0.35);
+      }
+
+      .dock a.active {
+        background: var(--accent);
+        color: white;
+        transform: scale(1.15);
+        box-shadow: 0 6px 28px rgba(233, 84, 32, 0.6);
+      }
+
+      .dock a:active {
+        transform: scale(0.94) !important;
+      }
+
+      /* ─── Main Content ───────────────────────────────────── */
+      main {
+        margin-left: 210px;
+        margin-top: 70px;
+        padding: 40px 6vw 140px;
+        max-width: 1480px;
+        transition: margin-left 0.4s ease;
+      }
+
+      section {
+        margin: 120px 0;
+        scroll-margin-top: 90px;
+      }
+
+      h1 {
+        font-size: clamp(4.5rem, 11vw, 9rem);
+        font-weight: 700;
+        background: linear-gradient(
+          90deg,
+          var(--ubuntu-aubergine),
+          var(--ubuntu-orange),
+          #f4a100
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -1.5px;
+        margin-bottom: 0.2em;
+      }
+
+      h2 {
+        font-size: 2.8rem;
+        margin-bottom: 1.6rem;
+        color: #e0d0ff;
+        border-left: 6px solid var(--accent);
+        padding-left: 18px;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+
+      .about-grid .profile-pic {
+        justify-self: end;
+      }
+
+      .about-text {
+        font-size: 1.2rem;
+        line-height: 1.75;
+        color: var(--text-dim);
+      }
+
+      .profile-pic {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 24px;
+        border: 3px solid rgba(233, 84, 32, 0.4);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        transition: transform 0.4s;
+      }
+
+      .profile-pic:hover {
+        transform: scale(1.03);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 24px;
+      }
+
+      .skill-item {
+        background: rgba(50, 50, 80, 0.45);
+        border-radius: 16px;
+        padding: 24px 16px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.25s;
+      }
+
+      .skill-item:hover {
+        transform: translateY(-8px);
+        background: rgba(80, 50, 120, 0.4);
+        border-color: var(--accent);
+      }
+
+      .skill-icon {
+        font-size: 3.4rem;
+        margin-bottom: 12px;
+        color: var(--ubuntu-orange);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 32px;
+      }
+
+      .project-card {
+        background: rgba(40, 40, 65, 0.55);
+        backdrop-filter: blur(12px);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        transition: all 0.32s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .project-card:hover {
+        transform: translateY(-14px);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+        border-color: rgba(233, 84, 32, 0.5);
+      }
+
+      .project-img {
+        height: 220px;
+        background: linear-gradient(
+          135deg,
+          var(--ubuntu-aubergine-dark),
+          #1e0f33
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5.5rem;
+        color: rgba(255, 255, 255, 0.18);
+      }
+
+      .project-body {
+        padding: 28px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 16px 0 24px;
+      }
+
+      .tech {
+        background: rgba(255, 255, 255, 0.09);
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+      }
+
+      .btn-row {
+        margin-top: auto;
+        display: flex;
+        gap: 16px;
+      }
+
+      .btn {
+        padding: 12px 26px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.22s;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: white;
+      }
+      .btn-primary:hover {
+        background: var(--ubuntu-orange-dark);
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: white;
+      }
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.13);
+      }
+
+      .btn-github {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #24292f 0%, #1a1e24 100%);
+        color: #f0f6fc;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      .btn-github i {
+        font-size: 1.1rem;
+      }
+      .btn-github:hover {
+        background: linear-gradient(135deg, #2d333b 0%, #21262d 100%);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        color: #fff;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 28px;
+        font-size: 2.4rem;
+        margin: 48px 0;
+      }
+
+      .social-links a {
+        color: var(--text-dim);
+        transition: all 0.25s;
+      }
+      .social-links a:hover {
+        color: var(--ubuntu-orange);
+        transform: scale(1.2);
+      }
+
+      /* CV Download Button in Social Links */
+      .cv-download-btn-social {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: linear-gradient(
+          135deg,
+          var(--ubuntu-orange),
+          var(--ubuntu-orange-dark)
+        );
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: all 0.25s;
+        overflow: visible;
+        box-shadow: 0 4px 16px rgba(233, 84, 32, 0.3);
+      }
+
+      .cv-download-btn-social::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          var(--ubuntu-orange),
+          var(--ubuntu-aubergine),
+          var(--ubuntu-orange)
+        );
+        border-radius: 25px;
+        opacity: 0;
+        z-index: -1;
+        transition: all 0.3s;
+        filter: blur(4px);
+      }
+
+      .cv-download-btn-social:hover::before {
+        opacity: 0.6;
+        animation: socialGlowPulse 2s infinite;
+      }
+
+      .cv-download-btn-social:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 24px rgba(233, 84, 32, 0.5);
+        background: linear-gradient(
+          135deg,
+          var(--ubuntu-orange-dark),
+          var(--ubuntu-orange)
+        );
+      }
+
+      .cv-download-btn-social i {
+        font-size: 1rem;
+        animation: downloadPulseSocial 3s infinite;
+        z-index: 1;
+      }
+
+      .cv-text {
+        white-space: nowrap;
+      }
+
+      @keyframes socialGlowPulse {
+        0%,
+        100% {
+          opacity: 0.4;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes downloadPulseSocial {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-2px);
+        }
+      }
+
+      .contact-form {
+        background: rgba(40, 40, 65, 0.55);
+        backdrop-filter: blur(14px);
+        border-radius: var(--border-radius);
+        padding: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(20, 20, 40, 0.65);
+        color: white;
+        font-size: 1.05rem;
+        margin-bottom: 24px;
+      }
+
+      textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      button[type="submit"] {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 14px 36px;
+        border-radius: 10px;
+        font-size: 1.12rem;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+
+      button[type="submit"]:hover {
+        background: var(--ubuntu-orange-dark);
+        transform: translateY(-3px);
+      }
+
+      footer {
+        text-align: center;
+        padding: 100px 20px 60px;
+        color: var(--text-dim);
+        font-size: 0.98rem;
+      }
+
+      /* ─── Responsive ─────────────────────────────────────── */
+      @media (max-width: 1024px) {
+        .dock-container {
+          left: 10px;
+        }
+        .dock {
+          padding: 16px 10px;
+        }
+        .dock a {
+          width: 52px;
+          height: 52px;
+          font-size: 26px;
+        }
+        main {
+          margin-left: 90px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-grid .profile-pic {
+          justify-self: center;
+        }
+        .profile-pic {
+          max-width: 360px;
+          margin: 0 auto;
+          display: block;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .dock-container {
+          left: 50%;
+          top: auto;
+          bottom: 24px;
+          transform: translateX(-50%);
+        }
+        .dock {
+          flex-direction: row;
+          padding: 14px 28px;
+          gap: 20px;
+          border-radius: 32px;
+          max-width: 94vw;
+          overflow-x: auto;
+        }
+        main {
+          margin-left: 0;
+          margin-top: 100px;
+          padding: 30px 5vw 160px;
+        }
+        section {
+          scroll-margin-top: 80px;
+        }
+
+        /* Tablet responsive header */
+        .top-panel {
+          padding: 0 14px;
+          height: 42px;
+        }
+
+        .panel-left,
+        .panel-right {
+          gap: 14px;
+        }
+
+        .panel-center {
+          font-size: 13px;
+        }
+
+        .panel-btn {
+          padding: 4px 10px;
+          font-size: 13px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .dock {
+          padding: 12px 20px;
+          gap: 16px;
+        }
+        .dock a {
+          width: 48px;
+          height: 48px;
+          font-size: 24px;
+        }
+        h1 {
+          font-size: clamp(3.2rem, 13vw, 6rem);
+        }
+        h2 {
+          font-size: 2.3rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Mobile responsive header */
+        .top-panel {
+          height: auto;
+          min-height: 38px;
+          padding: 8px 12px;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .panel-left,
+        .panel-right {
+          gap: 12px;
+        }
+
+        .panel-center {
+          order: -1;
+          width: 100%;
+          text-align: center;
+          font-size: 12px;
+          margin-bottom: 4px;
+        }
+
+        .panel-btn {
+          padding: 4px 8px;
+          font-size: 12px;
+        }
+
+        .panel-btn i {
+          font-size: 11px;
+        }
+
+        /* Hide some elements on very small screens */
+        .panel-right span:last-child,
+        .panel-left span:first-child,
+        .panel-right span:nth-child(2) {
+          display: none;
+        }
+
+        /* Skills grid - 2 per row on mobile */
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+
+        .skill-item {
+          padding: 18px 12px;
+          font-size: 0.9rem;
+        }
+
+        .skill-icon {
+          font-size: 2.6rem;
+          margin-bottom: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Panel -->
+    <div class="top-panel">
+      <div class="panel-left">
+        <span class="panel-btn"><i class="fab fa-ubuntu"></i> Activities</span>
+        <span class="panel-btn">Menu</span>
+      </div>
+      <div class="panel-center">prince@portfolio</div>
+      <div class="panel-right">
+        <span class="panel-btn"><i class="fa-solid fa-wifi"></i></span>
+        <span class="panel-btn"
+          ><i class="fa-solid fa-battery-full"></i> 100%</span
+        >
+        <span class="panel-btn" id="date-display">Feb 11 2026</span>
+        <script>
+          const dateDisplay = document.getElementById("date-display");
+          const today = new Date();
+          const options = { month: "short", day: "numeric", year: "numeric" };
+          dateDisplay.textContent = today.toLocaleDateString("en-US", options);
+        </script>
+      </div>
+    </div>
+
+    <!-- Dock / Launcher -->
+    <div class="dock-container">
+      <div class="dock">
+        <a href="#hero" class="dock-icon active" title="Home"
+          ><i class="fa-solid fa-user"></i
+        ></a>
+        <a href="#about" class="dock-icon" title="About"
+          ><i class="fa-solid fa-address-card"></i
+        ></a>
+        <a href="#skills" class="dock-icon" title="Skills"
+          ><i class="fa-solid fa-code"></i
+        ></a>
+        <a href="#projects" class="dock-icon" title="Projects"
+          ><i class="fa-brands fa-github"></i
+        ></a>
+        <a href="#contact" class="dock-icon" title="Contact"
+          ><i class="fa-solid fa-envelope"></i
+        ></a>
+      </div>
+    </div>
+
+    <main>
+      <section id="hero">
+        <h1>Hi, I'm Prince Donkor</h1>
+        <p
+          style="
+            font-size: 1.9rem;
+            color: var(--text-dim);
+            margin: 1.8rem 0 3.5rem;
+            max-width: 720px;
+          "
+        >
+          Software Engineer | Backend Developer (Node.js, Express.js, MySQL) |
+          Scalable Enterprise Systems
+        </p>
+
+        <div class="social-links">
+          <a href="https://github.com/pcyrus1" target="_blank"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/prince-donkor-1b4496248/"
+            target="_blank"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="https://twitter.com/pcyrus1" target="_blank"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+          <a
+            href="Prince CV .pdf"
+            download
+            class="cv-download-btn-social"
+            id="cvBtn"
+            title="Download CV"
+          >
+            <i class="fas fa-download"></i>
+            <span class="cv-text">Download CV</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Backend Software Engineer experienced in building scalable,
+              production-grade systems using Node.js and Express. Skilled in
+              developing payment and wallet systems, RESTful APIs, and
+              asynchronous services, with a strong focus on performance,
+              security, and clean architecture. Passionate about solving
+              real-world problems and designing reliable backend infrastructure.
+            </p>
+            <p>
+              Currently expanding expertise toward AI-powered and data-driven
+              solutions while pursuing Master's degree in Computer Science at
+              Ca'foscari University of Venice. I focus on building
+              production-ready systems that solve real business problems.
+            </p>
+            <br />
+            <p>
+              <strong>Phone:</strong> +39 3391888499<br />
+              <strong>Email:</strong> princedonkor@gmail.com<br />
+              <strong>Location:</strong> Venezia, Mestre, Italy<br /><strong
+                >Availability:</strong
+              >
+              Remote / Freelance / Full-time / Part-time
+            </p>
+          </div>
+          <img
+            src="image.JPG"
+            alt="Prince Donkor - Software Engineer"
+            class="profile-pic"
+          />
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills & Technologies</h2>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-js"></i></div>
+            <div>JavaScript / TypeScript</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-node-js"></i></div>
+            <div>Node.js • Express.js</div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-react"></i></div>
+            <div>React • Next.js</div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fa-solid fa-wind"></i></div>
+            <div>Tailwind CSS</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
+            <div>Bootstrap</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fa-solid fa-terminal"></i></div>
+            <div>Bash Script</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-php"></i></div>
+            <div>PHP</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fa-solid fa-plug"></i></div>
+            <div>REST API</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+            <div>MySQL • MongoDB • Postgres</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-docker"></i></div>
+            <div>Docker</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-github"></i></div>
+            <div>Git • GitHub Actions</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="fab fa-aws"></i></div>
+            <div>AWS</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-img"><i class="fa-solid fa-store"></i></div>
+            <div class="project-body">
+              <h3>E-Commerce Platform</h3>
+              <p>
+                Backend e-commerce platform with Node.js API backend. Features
+                product search, shopping cart, user accounts, payment
+                processing, and admin management.
+              </p>
+              <div class="tech-stack">
+                <span class="tech">Node.js</span>
+                <span class="tech">Express.js</span>
+                <span class="tech">MySQL</span>
+              </div>
+              <div class="btn-row">
+                <a
+                  href="https://github.com/pcyrus1/e-shop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-github"
+                  ><i class="fab fa-github"></i> View Code</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-img"><i class="fa-solid fa-school"></i></div>
+            <div class="project-body">
+              <h3>High School Management System</h3>
+              <p>
+                Node.js-based system for managing student records, attendance,
+                grades, and communication between teachers, students, and
+                parents with role-based access control.
+              </p>
+              <div class="tech-stack">
+                <span class="tech">Node.js</span>
+                <span class="tech">Express.js</span>
+                <span class="tech">MySql</span>
+                <span class="tech">AWS</span>
+              </div>
+              <div class="btn-row">
+                <a
+                  href="https://github.com/pcyrus1/High-School-Admin-System"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-github"
+                  ><i class="fab fa-github"></i> View Code</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Get in Touch</h2>
+        <form class="contact-form" id="contact-form">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <textarea
+            name="message"
+            placeholder="Message / project idea / job opportunity..."
+            required
+          ></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+
+      <footer>
+        <p>
+          © 2026 Prince Donkor • Made with ♡ •
+          <i class="fab fa-ubuntu"></i>
+        </p>
+        <p style="margin-top: 12px">
+          <a href="https://github.com/pcyrus1" style="color: var(--text-dim)"
+            >GitHub</a
+          >
+          •
+          <a
+            href="https://www.linkedin.com/in/prince-donkor-1b4496248/"
+            style="color: var(--text-dim)"
+            >LinkedIn</a
+          >
+          •
+          <a
+            href="mailto:princedonkor101@gmail.com"
+            style="color: var(--text-dim)"
+            >princedonkor101@gmail.com</a
+          >
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      // ─── Dock Navigation + Active State ────────────────────────────────
+      const sections = document.querySelectorAll("section[id]");
+      const dockLinks = document.querySelectorAll(".dock a");
+
+      function updateActiveLink() {
+        let current = "";
+        const scrollPos = window.scrollY + 140;
+
+        sections.forEach((sec) => {
+          if (
+            sec.offsetTop <= scrollPos &&
+            sec.offsetTop + sec.offsetHeight > scrollPos
+          ) {
+            current = sec.getAttribute("id");
+          }
+        });
+
+        dockLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add("active");
+          }
+        });
+
+        // Hero is default near top
+        if (window.scrollY < 200) {
+          dockLinks.forEach((l) => l.classList.remove("active"));
+          document
+            .querySelector('.dock a[href="#hero"]')
+            ?.classList.add("active");
+        }
+      }
+
+      window.addEventListener("scroll", updateActiveLink);
+      window.addEventListener("resize", updateActiveLink);
+      updateActiveLink();
+
+      // ─── Smooth scroll on dock click with visual feedback ──────────────
+      dockLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          // Click animation
+          this.style.transform = "scale(0.92)";
+          setTimeout(() => {
+            this.style.transform = "";
+          }, 140);
+
+          const targetId = this.getAttribute("href");
+          const targetEl = document.querySelector(targetId);
+
+          if (targetEl) {
+            const y =
+              targetEl.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top: y, behavior: "smooth" });
+          }
+        });
+      });
+
+      // Optional: fake form submission feedback
+      document
+        .getElementById("contact-form")
+        ?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert("Thanks! Your message has been sent (demo).");
+        });
+
+      // ─── CV Download Button Animation ───────────────────────────────
+      const cvBtn = document.getElementById("cvBtn");
+      if (cvBtn) {
+        cvBtn.addEventListener("click", function (e) {
+          // Create ripple effect
+          const ripple = document.createElement("div");
+          ripple.style.position = "absolute";
+          ripple.style.width = "20px";
+          ripple.style.height = "20px";
+          ripple.style.background = "rgba(255,255,255,0.6)";
+          ripple.style.borderRadius = "50%";
+          ripple.style.transform = "translate(-50%, -50%)";
+          ripple.style.pointerEvents = "none";
+          ripple.style.animation = "rippleEffect 0.6s ease-out";
+
+          const rect = this.getBoundingClientRect();
+          ripple.style.left = e.clientX - rect.left + "px";
+          ripple.style.top = e.clientY - rect.top + "px";
+
+          this.appendChild(ripple);
+
+          setTimeout(() => ripple.remove(), 600);
+
+          // Success feedback animation
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "";
+          }, 200);
+        });
+      }
+
+      // Add ripple animation to CSS
+      const style = document.createElement("style");
+      style.textContent = `
+  @keyframes rippleEffect {
+    to {
+      width: 200px;
+      height: 200px;
+      opacity: 0;
+    }
+  }
+`;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
